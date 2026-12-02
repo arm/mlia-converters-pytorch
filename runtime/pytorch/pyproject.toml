@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 [build-system]
-requires = ["hatchling", "uv-dynamic-versioning", "mlia>=0.14.0,<0.15.0"]
+requires = ["hatchling", "uv-dynamic-versioning", "mlia>=0.14.2.dev1,<0.15.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -50,6 +50,18 @@ label = "PyTorch conversion runtime"
 python = "3.12"
 architectures = ["x86_64"]
 indexes = ["https://download.pytorch.org/whl/cpu"]
+
+[[tool.mlia.runtime.components]]
+name = "torch"
+
+[[tool.mlia.runtime.components]]
+name = "executorch"
+
+[[tool.mlia.runtime.components]]
+name = "ethos-u-vela"
+
+[[tool.mlia.runtime.components]]
+name = "tosa-tools"
 
 [tool.mlia.runtime.operations."pytorch/pt2-to-tosa"]
 label = "PyTorch to TOSA conversion"
