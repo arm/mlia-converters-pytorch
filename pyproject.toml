@@ -3,6 +3,7 @@
 
 [build-system]
 requires = [
+    "cyclonedx-python-lib>=11,<12",
     "mlia>=0.14.2.dev1,<0.15.0",
     "hatchling==1.32.0",
     "uv-dynamic-versioning==0.14.1"
@@ -73,7 +74,7 @@ source = "uv-dynamic-versioning"
 path = "hatch_build.py"
 
 [tool.hatch.build.hooks.custom]
-path = "runtime/hatch_runtime.py"
+path = "hatch_build.py"
 
 [tool.hatch.build.targets.wheel]
 # Include implicit namespace packages under src/.
@@ -87,7 +88,8 @@ include = [
     "runtime/**",
     "LICENSES/*.txt",
     "README.md",
-    "pyproject.toml"
+    "pyproject.toml",
+    "hatch_build.py"
 ]
 exclude = ["src/mlia/resources/runtimes/**"]
 
@@ -128,6 +130,7 @@ worker = [
     "ml-dtypes==0.5.1"
 ]
 test = [
+    "cyclonedx-python-lib>=11,<12",
     {include-group = "worker"},
     "hatchling==1.32.0",
     "pytest==9.1.1",
